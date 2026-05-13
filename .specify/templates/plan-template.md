@@ -1,71 +1,74 @@
-# Implementation Plan: [FEATURE]
+# 实现计划：[FEATURE]
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**分支**：`[###-feature-name]` | **日期**：[DATE] | **规格**：[link]
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+**输入**：来自 `/specs/[###-feature-name]/spec.md` 的功能规格说明。
 
-**Note**: This template is filled in by the `/speckit-plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
+**说明**：本模板由 `/speckit-plan` 命令填写；执行流程亦见 `.specify/templates/plan-template.md`。
 
-## Summary
+## 摘要
 
-[Extract from feature spec: primary requirement + technical approach from research]
+[从功能规格与研究中抽取：主要需求 + 技术路线]
 
-## Technical Context
+## 技术上下文
 
 <!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
+  必填：将本节替换为项目的技术细节。下列结构为建议骨架，可按迭代调整。
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**语言/版本**：[例如 Python 3.11、Swift 5.9、Rust 1.75，或标注「待澄清」]
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**主要依赖**：[例如 FastAPI、UIKit、LLVM，或「待澄清」]
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**存储**：[若适用：PostgreSQL、CoreData、文件等；否则写 N/A]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**测试**：[例如 pytest、XCTest、cargo test，或「待澄清」]
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**目标平台**：[例如 Linux 服务器、iOS 15+、WASM，或「待澄清」]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**项目形态**：[例如 库/CLI/网页服务/移动应用/编译器/桌面应用，或「待澄清」]
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**性能目标**：[领域相关，例如 1000 req/s、每秒 1 万行、60 fps，或「待澄清」]
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
+**约束**：[领域相关，例如 p95 < 200ms、内存 < 100MB、离线可用，或「待澄清」]
 
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**规模/范围**：[领域相关，例如 1 万用户、100 万行代码、50 个界面，或「待澄清」]
 
-## Constitution Check
+## 宪法检查
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+*门禁：须在阶段 0 调研前通过；阶段 1 设计完成后须再次核对。*
 
-[Gates determined based on constitution file]
+对照 `.specify/memory/constitution.md`（TalkApp 项目宪法），本计划必须论证或满足：
 
-## Project Structure
+- **代码质量**：模块边界、错误处理策略、技术债务是否显式登记。
+- **测试标准**：单元/契约/集成/验收的覆盖分工、可重复验证命令、回归范围说明。
+- **体验一致性**：设计系统或最小设计令牌的遵循方式；无障碍/国际化（若适用）的可度量目标。
+- **性能与可靠性**：可量化目标（延迟、资源、错误率等）、测量环境与热路径评估；缓存/并发/依赖对故障域的影响。
+- **技术选型**：显著选型有一页内决策说明（备选、取舍、如何满足上述原则、回滚/迁移）；架构偏离已填入下方复杂度跟踪表。
 
-### Documentation (this feature)
+## 项目结构
+
+### 文档（本功能）
 
 ```text
 specs/[###-feature]/
-├── plan.md              # This file (/speckit-plan command output)
-├── research.md          # Phase 0 output (/speckit-plan command)
-├── data-model.md        # Phase 1 output (/speckit-plan command)
-├── quickstart.md        # Phase 1 output (/speckit-plan command)
-├── contracts/           # Phase 1 output (/speckit-plan command)
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
+├── plan.md              # 本文件（/speckit-plan 命令产出）
+├── research.md          # 阶段 0 产出（/speckit-plan）
+├── data-model.md        # 阶段 1 产出（/speckit-plan）
+├── quickstart.md        # 阶段 1 产出（/speckit-plan）
+├── contracts/           # 阶段 1 产出（/speckit-plan）
+└── tasks.md             # 阶段 2 产出（/speckit-tasks；不由 /speckit-plan 创建）
 ```
 
-### Source Code (repository root)
+### 源代码（仓库根目录）
+
 <!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  必填：将下方占位目录树替换为本功能的真实布局。删除未用选项，展开所选结构为真实路径
+  （例如 apps/admin、packages/xxx）。交付的计划中不得保留「Option」字样。
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# [未用则删除] 选项 1：单项目（默认）
 src/
 ├── models/
 ├── services/
@@ -77,7 +80,7 @@ tests/
 ├── integration/
 └── unit/
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+# [未用则删除] 选项 2：Web 应用（当规格中同时出现「前端」与「后端」时）
 backend/
 ├── src/
 │   ├── models/
@@ -92,22 +95,21 @@ frontend/
 │   └── services/
 └── tests/
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
+# [未用则删除] 选项 3：移动端 + API（当规格涉及 iOS/Android 等）
 api/
-└── [same as backend above]
+└── [与上文 backend 结构类似]
 
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+ios/ 或 android/
+└── [平台相关：功能模块、界面流、平台测试]
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**结构决策**：[说明选定结构并引用上方真实目录]
 
-## Complexity Tracking
+## 复杂度跟踪
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
+> **仅在宪法检查存在必须说明的违规时填写**
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| 违规项 | 为何需要 | 更简单方案不足的原因 |
+|--------|----------|----------------------|
+| [例：第 4 个子项目] | [当前需求] | [为何 3 个子项目不够] |
+| [例：仓储模式] | [具体问题] | [为何直连数据库不够] |

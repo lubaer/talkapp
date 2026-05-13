@@ -1,131 +1,124 @@
-# Feature Specification: [FEATURE NAME]
+# 功能规格说明：[FEATURE NAME]
 
-**Feature Branch**: `[###-feature-name]`
+**功能分支**：`[###-feature-name]`
 
-**Created**: [DATE]
+**创建**：[DATE]
 
-**Status**: Draft
+**状态**：草稿
 
-**Input**: User description: "$ARGUMENTS"
+**输入**：用户描述：「$ARGUMENTS」
 
-## User Scenarios & Testing *(mandatory)*
+## 用户场景与测试 *（必填）*
 
 <!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
+  重要：用户故事应按重要性排序为独立可交付的用户旅程。
+  每个故事必须可独立测试：只实现其中一个时，仍应形成有价值的 MVP。
 
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
+  为每个故事标注优先级（P1、P2、P3…），P1 为最关键。
+  每个故事应能：独立开发、独立测试、独立部署、独立向用户演示。
 -->
 
-### User Story 1 - [Brief Title] (Priority: P1)
+### 用户故事 1 - [简短标题]（优先级：P1）
 
-[Describe this user journey in plain language]
+[用平实语言描述该用户旅程]
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**为何此优先级**：[价值说明与优先级理由]
 
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+**独立测试**：[如何单独验证——例如「通过某操作即可完整验证，并交付某价值」]
 
-**Acceptance Scenarios**:
+**验收场景**：
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **假如** [初始状态]，**当** [操作]，**那么** [预期结果]
+2. **假如** [初始状态]，**当** [操作]，**那么** [预期结果]
 
 ---
 
-### User Story 2 - [Brief Title] (Priority: P2)
+### 用户故事 2 - [简短标题]（优先级：P2）
 
-[Describe this user journey in plain language]
+[用平实语言描述该用户旅程]
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**为何此优先级**：[价值说明与优先级理由]
 
-**Independent Test**: [Describe how this can be tested independently]
+**独立测试**：[如何单独验证]
 
-**Acceptance Scenarios**:
+**验收场景**：
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-
----
-
-### User Story 3 - [Brief Title] (Priority: P3)
-
-[Describe this user journey in plain language]
-
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently]
-
-**Acceptance Scenarios**:
-
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **假如** [初始状态]，**当** [操作]，**那么** [预期结果]
 
 ---
 
-[Add more user stories as needed, each with an assigned priority]
+### 用户故事 3 - [简短标题]（优先级：P3）
 
-### Edge Cases
+[用平实语言描述该用户旅程]
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
--->
+**为何此优先级**：[价值说明与优先级理由]
 
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+**独立测试**：[如何单独验证]
 
-## Requirements *(mandatory)*
+**验收场景**：
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
--->
+1. **假如** [初始状态]，**当** [操作]，**那么** [预期结果]
 
-### Functional Requirements
+---
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+[按需增加用户故事，每个均须带优先级]
 
-*Example of marking unclear requirements:*
-
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
-
-### Key Entities *(include if feature involves data)*
-
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
-
-## Success Criteria *(mandatory)*
+### 边界与异常
 
 <!--
-  ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
+  必填：将下列占位替换为真实的边界条件与错误场景。
 -->
 
-### Measurable Outcomes
+- 当 [边界条件] 时会发生什么？
+- 系统如何应对 [错误场景]？
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
-
-## Assumptions
+## 需求 *（必填）*
 
 <!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right assumptions based on reasonable defaults
-  chosen when the feature description did not specify certain details.
+  必填：将下列占位替换为真实功能需求。
 -->
 
-- [Assumption about target users, e.g., "Users have stable internet connectivity"]
-- [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
-- [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
-- [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
+### 功能需求
+
+- **FR-001**：系统必须 [具体能力，例如「允许用户创建账户」]
+- **FR-002**：系统必须 [具体能力，例如「校验电子邮箱格式」]
+- **FR-003**：用户必须能够 [关键交互，例如「重置密码」]
+- **FR-004**：系统必须 [数据方面要求，例如「持久化用户偏好」]
+- **FR-005**：系统必须 [行为要求，例如「记录所有安全相关事件」]
+
+*未澄清需求示例：*
+
+- **FR-006**：系统必须通过 [待澄清：认证方式未定——邮箱密码、SSO、OAuth？] 认证用户
+- **FR-007**：系统必须将用户数据保留 [待澄清：保留期限未定]
+
+### 关键实体 *（若功能涉及数据则填写）*
+
+- **[实体 1]**：[代表什么、关键属性（不写实现细节）]
+- **[实体 2]**：[代表什么、与其他实体的关系]
+
+## 成功标准 *（必填）*
+
+<!--
+  必填：定义可度量的成功标准；须与技术无关且可验证。
+
+  与宪法对齐（见 `.specify/memory/constitution.md`）：在相关处写明对体验一致性的用户可见结果；
+  若功能处于延迟敏感路径或可用性承诺，须给出可度量的性能/可靠性指标（延迟、错误率、恢复等）。
+-->
+
+### 可度量结果
+
+- **SC-001**：[可度量指标，例如「用户可在 2 分钟内完成注册」]
+- **SC-002**：[可度量指标，例如「系统在 1000 并发下无明显劣化」]
+- **SC-003**：[用户侧指标，例如「90% 用户首次即可完成主任务」]
+- **SC-004**：[业务指标，例如「与 [X] 相关的工单量下降 50%」]
+
+## 假设
+
+<!--
+  必填：在功能描述未覆盖之处，列出合理默认假设。
+-->
+
+- [对目标用户的假设，例如「用户具备稳定网络」]
+- [对范围边界的假设，例如「v1 不包含移动端」]
+- [对数据/环境的假设，例如「复用现有认证体系」]
+- [对既有系统/服务的依赖，例如「需访问既有用户资料 API」]

@@ -1,50 +1,73 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+同步影响报告
+- 版本变更：（占位）→ 1.0.0
+- 原则变更：模板占位符 → I 代码质量、II 测试标准、III 体验一致性、IV 性能与可靠性、V 决策与架构对齐
+- 新增章节：「技术选型与实现决策」「质量门禁与持续改进」
+- 移除章节：无（由占位模板替换为正式条文）
+- 模板同步状态：
+  - .specify/templates/plan-template.md — ✅ 已更新（宪法检查门禁）
+  - .specify/templates/spec-template.md — ✅ 已更新（成功标准与体验/性能提示）
+  - .specify/templates/tasks-template.md — ✅ 已更新（测试默认策略与宪法一致）
+  - .specify/templates/checklist-template.md — ✅ 已改为中文
+  - .specify/templates/constitution-template.md — ✅ 已改为中文（占位符标识未改，供工具解析）
+  - .specify/templates/commands/*.md — ⚠ 待跟进（仓库内无该目录；扩展命令位于 .specify/extensions/git/commands/）
+- 延后事项：无
+-->
 
-## Core Principles
+# TalkApp 项目宪法
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## 核心原则
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. 代码质量与可维护性
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+交付的代码必须可读、可审查、可演进：命名清晰、模块边界明确、错误处理一致；公共 API 与关键路径必须具备足够的内联说明或配套文档，使后续贡献者能在合理时间内理解行为与约束。技术债务必须
+被显式记录（议题、注释中的短期 TODO 须含责任人或截止时间），禁止以「以后再说」无限期推迟修复。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**理由**：低质量代码会指数级放大测试与体验成本，并阻碍性能优化与安全变更。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. 测试标准与可验证性
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+功能变更必须配套可自动化或可重复执行的验证：对纯逻辑与领域规则优先单元测试；对跨模块契约、序列化格式、外部依赖边界优先契约或集成测试；对关键用户旅程必须具备可独立运行的验收场景（可由端到端测试或脚本化手工清单实现，须在计划或任务中写明路径与命令）。回归范围必须在 PR 描述或变更单中说明；禁止合入已知破坏现有测试且无迁移方案的改动。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**理由**：测试是代码质量与性能回归的护栏，也是用户体验一致性的客观证据。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### III. 用户体验一致性
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+交互、文案、视觉与反馈模式必须遵循既定设计系统或组件库约定；若尚无系统，新增界面必须现有模式或在规格中定义最小设计令牌（间距、字体层级、状态色、动效时长）。无障碍与国际化（若产品需要）必须在规格的成功标准中可度量。破坏性变更（信息架构、主要流程）必须附带迁移或引导策略。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+**理由**：一致性降低认知负荷与培训成本，并减少因「各写各的」导致的隐性缺陷。
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### IV. 性能与可靠性
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+每个功能或里程碑必须定义可量化的性能与可靠性目标（例如：首屏/交互 p95 延迟、包体或内存上限、错误率、重试与降级策略），并在计划中记录测量方法与环境。对热路径上的算法、I/O
+与渲染选择必须做复杂度与批量化评估；引入缓存、并发或新依赖必须说明对延迟、吞吐与故障域的影响。
+
+**理由**：性能与可靠性是体验的一部分，也是技术选型中最易被事后补救的部分，必须前移为需求。
+
+### V. 决策与架构对齐
+
+任何显著技术选型（语言/框架版本、数据存储、同步策略、构建与部署链路）必须用一页以内的决策说明覆盖：备选方案、取舍、如何满足原则 I–IV、回滚或迁移路径。架构偏离（例如跳过抽象层、引入第二套状态管理）必须在 `plan.md` 的复杂度跟踪表中登记理由。
+
+**理由**：把原则落到纸面，避免「拍脑袋」栈与不可控复杂度。
+
+## 技术选型与实现决策
+
+下列规则将原则 I–V 映射到日常决策：
+
+- **默认顺序**：先满足可测试性与可观测性（原则 II、I），再优化峰值性能（原则 IV），全程保持体验契约稳定（原则 III）。
+- **依赖引入**：新依赖必须评估许可证、维护活跃度、包体与运行时成本；若增加冷启动或打包体积，必须在计划中量化并给出缓解（代码分割、懒加载、替代库）。
+- **数据与 API**：对外契约优先稳定与可演进（版本化、弃用周期）；对内实现优先简单与可测试，避免过早分布式。
+- **UI 实现**：优先组合现有组件；新组件必须定义状态、空载、错误与加载四类最少表现，并与全局交互模式一致。
+- **性能手段**：测量先于优化；优先算法与数据访问修复，再考虑缓存；缓存必须定义失效与一致性策略，避免「快但错」。
+
+## 质量门禁与持续改进
+
+- **合并前**：代码审查必须对照本宪法核对相关段落；CI 必须运行约定好的静态检查与测试子集；性能敏感变更必须附带对比数据或基准说明。
+- **发布前**：对影响用户路径的改动，必须完成规格中的成功标准抽检；若目标未达成，须调整范围或记录豁免理由。
+- **修订**：对本宪法的修改遵循语义化版本（见「治理」）；修订后必须同步检查 `plan-template.md`、`spec-template.md`、`tasks-template.md` 等依赖模板的一致性。
+
+## 治理
+
+本宪法优先于仓库内其他非正式约定；与其冲突的流程以本文件为准。版本号采用语义化版本（MAJOR：原则删除或重新定义且不兼容；MINOR：新增原则或实质性扩展指导；PATCH：措辞澄清与非语义修订）。修订须经维护者评审并更新「最近修订」日期。每个重要里程碑或季度应当做一次合规回顾：抽样审计 PR、测试覆盖与性能指标，识别重复违规点并转化为模板或自动化检查。
+
+**版本**：1.0.0 | **批准**：2026-05-13 | **最近修订**：2026-05-13
